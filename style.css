@@ -1,0 +1,269 @@
+body {
+    margin: 0;
+    font-family: Arial;
+    color: white;
+    background: black;
+    overflow-x: hidden;
+}
+
+/* 🌌 Звезды */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url("https://www.transparenttextures.com/patterns/stardust.png");
+    animation: moveStars 60s linear infinite;
+    z-index: -3;
+}
+
+/* 🌍 Планета */
+body::after {
+    content: "";
+    position: fixed;
+    width: 180px;
+    height: 180px;
+    background: url("https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg");
+    background-size: cover;
+    border-radius: 50%;
+    top: 10%;
+    left: 5%;
+    z-index: -2;
+}
+
+/* 🌕 Луна */
+.fade::before {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    background: url("https://upload.wikimedia.org/wikipedia/commons/e/e1/FullMoon2010.jpg");
+    background-size: cover;
+    border-radius: 50%;
+    bottom: 5%;
+    right: 5%;
+    z-index: -1;
+}
+
+/* Анимация звезд */
+@keyframes moveStars {
+    from {background-position: 0 0;}
+    to {background-position: 1000px 1000px;}
+}
+
+/* Навигация */
+.nav {
+    text-align: center;
+    padding: 15px;
+    background: rgba(0,0,50,0.6);
+}
+
+.nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+}
+
+/* Карточки */
+.container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.card {
+    background: rgba(0,0,0,0.6);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    width: 250px;
+    backdrop-filter: blur(10px);
+}
+
+/* Контент */
+.content {
+    padding: 40px;
+    text-align: center;
+}
+
+.info-block {
+    margin: 20px auto;
+    max-width: 500px;
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Кнопки */
+.btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 20px;
+    background: darkblue;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: cyan;
+    color: black;
+}
+
+/* Переход */
+.fade {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    opacity: 0;
+    transition: 0.5s;
+    pointer-events: none;
+}
+
+.fade.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* Футер */
+.footer {
+    text-align: center;
+    padding: 20px;
+}
+/* Сетка планет */
+.planets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 20px;
+}
+
+/* Карточка планеты */
+.planet-card {
+    background: rgba(0,0,0,0.7);
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.planet-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px cyan;
+}
+
+.planet-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.planet-card h2 {
+    margin: 10px 0;
+    color: cyan;
+}
+/* ☀️ Картинка солнца */
+.sun-image {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.sun-image img {
+    width: 300px;
+    border-radius: 50%;
+    box-shadow: 0 0 40px orange;
+}
+
+/* Текст */
+.sun-text {
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+/* Вопросы */
+.qa-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+/* Карточка вопроса */
+.qa-card {
+    background: linear-gradient(135deg, darkorange, red);
+    padding: 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+/* Вопрос */
+.question {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* Ответ (скрыт) */
+.answer {
+    margin-top: 10px;
+    opacity: 0;
+    max-height: 0;
+    transition: 0.3s;
+}
+
+/* При наведении */
+.qa-card:hover {
+    transform: scale(1.05);
+}
+
+/* При клике */
+.qa-card.active .answer {
+    opacity: 1;
+    max-height: 200px;
+}
+/* 🌕 Картинка Луны */
+.moon-image {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.moon-image img {
+    width: 300px;
+    border-radius: 50%;
+    box-shadow: 0 0 40px lightgray;
+}
+
+/* Текст */
+.moon-text {
+    line-height: 1.6;
+}
+
+/* 🚀 Астронавт */
+.astronaut {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.astronaut img {
+    width: 250px;
+    border-radius: 15px;
+}
+
+.astro-text {
+    max-width: 600px;
+}
+
+/* Вопросы уже есть, но можно усилить */
+.qa-card {
+    background: linear-gradient(135deg, purple, darkblue);
+}
